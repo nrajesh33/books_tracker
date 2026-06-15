@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section>
+    <h2>Add a New Book</h2>
+    <form action="/add" method="POST">
+        <div class="grid">
+            <input type="text" name="title" placeholder="Book Title" required>
+            <input type="text" name="author" placeholder="Author" required>
+        </div>
+        <div class="grid">
+            <select name="status">
+                <option value="Want to Read">Want to Read</option>
+                <option value="Reading">Reading</option>
+                <option value="Completed">Completed</option>
+            </select>
+            <input type="number" name="rating" placeholder="Rating (1-5)" min="1" max="5">
+        </div>
+        <button type="submit">Add Book</button>
+    </form>
+</section>
+
+<hr>
+
+<section>
+    <h2>Your Library</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Status</th>
+                <th>Rating</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td><strong>{{ book[1] }}</strong></td>
+                <td>{{ book[2] }}</td>
+                <td><mark>{{ book[3] }}</mark></td>
+                <td>{{ '⭐' * book[4] if book[4] else 'Unrated' }}</td>
+                <td>
+                    <a href="/delete/{{ book[0] }}" style="color: red;">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}
